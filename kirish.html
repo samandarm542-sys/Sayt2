@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirish</title>
+    <style>
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body { 
+            background: #0f0f13; 
+            background-image: 
+                radial-gradient(circle at 20% 30%, #ff3366 0%, transparent 25%),
+                radial-gradient(circle at 80% 70%, #3333ff 0%, transparent 35%),
+                radial-gradient(circle at 50% 50%, #00ffaa 0%, transparent 45%);
+            background-attachment: fixed;
+            font-family: Arial, sans-serif; 
+            color: #ffffff; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column;
+            transition: background 0.3s, color 0.3s, filter 0.3s;
+            overflow-x: hidden;
+        }
+
+        body.light-mode { 
+            background: #eef2f7; 
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(255, 150, 180, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 90% 60%, rgba(150, 180, 255, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(150, 255, 220, 0.2) 0%, transparent 50%);
+            color: #121212; 
+        }
+
+        /* Header dizayni */
+        header {
+            width: 100%;
+            padding: 20px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Yaltiroq shisha header */
+        .header_wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px; 
+            text-align: center;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border-top: 1px solid rgba(255, 255, 255, 0.01);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.01);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+
+            margin-bottom: 30px;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform;
+            transform: translateZ(0);
+            -webkit-transform: translateZ(0);
+        }
+
+        body.light-mode .header_wrapper {
+            background: rgba(255, 255, 255, 0.45);
+            border-top: 1px solid rgba(255, 255, 255, 0.9);
+            border-left: 1px solid rgba(255, 255, 255, 0.6);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+            border-bottom: 1px solid rgba(200, 200, 200, 0.3);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        /* Yuqori boshqaruv tugmalari */
+        .controls-container { 
+            display: flex; 
+            gap: 10px; 
+            align-items: center;
+        }
+
+        .btn-enter, .extra-btn { 
+            width: 45px; 
+            height: 45px; 
+            background: rgba(255, 255, 255, 0.12); 
+            border: 1px solid rgba(255, 255, 255, 0.25); 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            cursor: pointer; 
+            text-decoration: none; 
+            transition: all 0.3s ease;
+            font-size: 13px;
+            font-weight: bold;
+            color: inherit;
+            outline: none;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .btn-enter:hover, .extra-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        body.light-mode .btn-enter,
+        body.light-mode .extra-btn { 
+            background: rgba(0, 0, 0, 0.05); 
+            border: 1px solid rgba(0, 0, 0, 0.1); 
+        }
+
+        body.light-mode .btn-enter:hover,
+        body.light-mode .extra-btn:hover {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .back { 
+            border: solid currentColor; 
+            border-width: 0 2px 2px 0; 
+            padding: 4px; 
+            transform: rotate(135deg); 
+        }
+
+        /* Modal oynalar */
+        .custom-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .custom-modal.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: rgba(30, 30, 35, 0.85);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        body.light-mode .modal-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-top: 1px solid rgba(255, 255, 255, 0.9);
+            border-left: 1px solid rgba(255, 255, 255, 0.6);
+            border-right: 1px solid rgba(200, 200, 200, 0.3);
+            border-bottom: 1px solid rgba(200, 200, 200, 0.3);
+        }
+
+        .custom-modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .modal-content p {
+            font-size: 13px;
+            opacity: 0.7;
+            margin-bottom: 20px;
+        }
+
+        .hz-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .hz-option-btn {
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        body.light-mode .hz-option-btn {
+            background: rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .hz-option-btn.active, .hz-option-btn:hover {
+            background: #00ffaa;
+            border-color: #00ffaa;
+            color: #121212;
+        }
+
+        .brightness-slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .brightness-slider-container input {
+            flex: 1;
+            accent-color: #00ffaa;
+            cursor: pointer;
+        }
+
+        .close-modal-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: inherit;
+            padding: 10px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        body.light-mode .close-modal-btn {
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        .close-modal-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Asosiy konteyner */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+            overflow: hidden;
+        }
+
+        .main-wrapper { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+            width: 100%; 
+            max-width: 600px;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+            will-change: transform, opacity;
+            touch-action: pan-y;
+            cursor: grab; /* Sichqoncha shu yerga kelganda ushlash belgisi chiqadi */
+        }
+
+        .main-wrapper:active {
+            cursor: grabbing;
+        }
+
+        /* Swipe bo'yicha maslahat yozuvi dizayni */
+        .swipe-hint {
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.6;
+            letter-spacing: 0.5px;
+            user-select: none;
+            margin-bottom: 5px;
+            transition: color 0.3s;
+        }
+
+        body.light-mode .swipe-hint {
+            color: #666;
+        }
+        
+        .search { 
+            width: 100%; 
+            padding: 14px 20px; 
+            border-radius: 50px; 
+            background: rgba(255, 255, 255, 0.01); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            color: inherit; 
+            font-size: 15px; 
+            outline: none; 
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+            transition: border-color 0.3s;
+            cursor: text;
+        }
+
+        body.light-mode .search { 
+            background: rgba(0, 0, 0, 0.05); 
+            border: 1px solid rgba(0, 0, 0, 0.15); 
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .search:focus {
+            border-color: #00ffaa;
+        }
+
+        .login-container { 
+            width: 100%; 
+            background: rgba(30, 30, 35, 0.75); 
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px 45px; 
+            border-radius: 20px; 
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5); 
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        body.light-mode .login-container { 
+            background: rgba(255, 255, 255, 0.75); 
+            border-top: 1px solid rgba(255, 255, 255, 0.9);
+            border-left: 1px solid rgba(255, 255, 255, 0.6);
+            border-right: 1px solid rgba(200, 200, 200, 0.3);
+            border-bottom: 1px solid rgba(200, 200, 200, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08); 
+        }
+
+        h3 { 
+            text-align: center; 
+            margin-bottom: 25px; 
+            font-size: 26px; 
+        }
+
+        .form-group { 
+            margin-bottom: 20px; 
+        }
+
+        .form-group label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-size: 14px; 
+            color: #b0b0b0; 
+        }
+
+        body.light-mode .form-group label {
+            color: #555;
+        }
+
+        .form-group input { 
+            width: 100%; 
+            padding: 14px 16px; 
+            background: rgba(20, 20, 20, 0.4); 
+            border: 1px solid rgba(255, 255, 255, 0.15); 
+            border-radius: 10px; 
+            color: #fff; 
+            font-size: 15px; 
+            outline: none; 
+            transition: border-color 0.3s;
+            cursor: text;
+        }
+
+        body.light-mode .form-group input { 
+            background: rgba(255, 255, 255, 0.5); 
+            border: 1px solid rgba(0, 0, 0, 0.15); 
+            color: #121212; 
+        }
+
+        .form-group input:focus { 
+            border-color: #00ffaa; 
+        }
+
+        .btn-submit { 
+            width: 100%; 
+            padding: 14px; 
+            background: #00ffaa; 
+            color: #121212; 
+            border: none; 
+            border-radius: 10px; 
+            font-weight: bold; 
+            font-size: 16px; 
+            cursor: pointer; 
+            margin-top: 10px; 
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-submit:hover { 
+            background: #00cc88; 
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header_wrapper">
+                <a href="../newlist.html" class="btn-enter" title="Orqaga"><span class="back"></span></a>
+                <div class="controls-container">
+                    <button class="extra-btn" id="langToggleBtn" type="button">UZ</button>
+                    <button class="extra-btn" id="hzSettingsBtn" type="button" title="Tezlikni sozlash">⚡</button>
+                    <button class="extra-btn" id="brightSettingsBtn" type="button" title="Yorug'likni sozlash">🔆</button>
+                    <button class="extra-btn" id="themeModeBtn" type="button">☀️</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="hzModal" class="custom-modal">
+        <div class="modal-content">
+            <h3>Ekran va Animatsiya Tezligi</h3>
+            <p>Monitor yoki telefoningiz imkoniyatiga mos chastotani tanlang:</p>
+            <div class="hz-options">
+                <button class="hz-option-btn active" data-hz="120">120 Hz</button>
+                <button class="hz-option-btn" data-hz="144">144 Hz</button>
+                <button class="hz-option-btn" data-hz="240">240 Hz</button>
+                <button class="hz-option-btn" data-hz="360">360 Hz</button>
+                <button class="hz-option-btn" data-hz="500">500 Hz</button>
+            </div>
+            <button id="closeHzModal" class="close-modal-btn">Yopish</button>
+        </div>
+    </div>
+
+    <div id="brightModal" class="custom-modal">
+        <div class="modal-content">
+            <h3>Sahifadan Chiqish / Yorug'lik</h3>
+            <p>Yorug'lik darajasini o'zingizga qulay tarzda moslang:</p>
+            <div class="brightness-slider-container">
+                <input type="range" id="brightnessSlider" min="50" max="100" value="100" step="5">
+                <span id="brightnessValue">100%</span>
+            </div>
+            <button id="closeBrightModal" class="close-modal-btn">Saqlash va Yopish</button>
+        </div>
+    </div>
+
+    <main>
+        <div class="container">
+            <div style="display: flex; justify-content: center; width: 100%;">
+                <div class="main-wrapper" id="swipeWrapper">
+                    <div class="swipe-hint" id="swipeHintText">👉 Chiqish uchun bu yerni o'ngga suring (Swipe)</div>
+                    <input type="text" class="search" id="searchBar" placeholder="Qidirish...">
+
+                    <div class="login-container">
+                        <h3 id="formTitle">Kirish</h3>
+                        
+                        <form>
+                            <div class="form-group">
+                                <label id="labelUsername">Login</label>
+                                <input type="text" id="usernameInput" placeholder="Loginingizni kiriting">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label id="labelPassword">Parol</label>
+                                <input type="password" id="passwordInput" placeholder="Parolingizni kiriting">
+                            </div>
+                            
+                            <button type="submit" class="btn-submit" id="btnSubmit">Sahifaga kirish</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const translations = {
+            uz: { 
+                search: "Qidirish...", title: "Kirish", user: "Login", uPlace: "Loginingizni kiriting", pass: "Parol", pPlace: "Parolingizni kiriting", btn: "Yuborish",
+                swipeHint: "👉 Chiqish uchun bu yerni o'ngga suring (Swipe)"
+            },
+            en: { 
+                search: "Search...", title: "Log In", user: "Username", uPlace: "Enter your username", pass: "Password", pPlace: "Enter your password", btn: "Submit",
+                swipeHint: "👉 Swipe right here to go back"
+            },
+            ru: { 
+                search: "Поиск...", title: "Вход", user: "Логин", uPlace: "Введите ваш логин", pass: "Пароль", pPlace: "Введите ваш пароль", btn: "Войти",
+                swipeHint: "👉 Проведите вправо для выхода (Swipe)"
+            }
+        };
+
+        const languages = ['uz', 'en', 'ru'];
+        let currentLangIndex = 0;
+        const langToggleBtn = document.getElementById('langToggleBtn');
+
+        langToggleBtn.addEventListener('click', () => {
+            currentLangIndex = (currentLangIndex + 1) % languages.length;
+            const lang = languages[currentLangIndex];
+            const t = translations[lang];
+
+            document.getElementById('searchBar').placeholder = t.search;
+            document.getElementById('formTitle').textContent = t.title;
+            document.getElementById('labelUsername').textContent = t.user;
+            document.getElementById('usernameInput').placeholder = t.uPlace;
+            document.getElementById('labelPassword').textContent = t.pass;
+            document.getElementById('passwordInput').placeholder = t.pPlace;
+            document.getElementById('btnSubmit').textContent = t.btn;
+            document.getElementById('swipeHintText').textContent = t.swipeHint;
+            langToggleBtn.textContent = lang.toUpperCase();
+        });
+
+        const themeModeBtn = document.getElementById('themeModeBtn');
+        themeModeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            themeModeBtn.textContent = document.body.classList.contains('light-mode') ? "🌙" : "☀️";
+        });
+
+        const hzModal = document.getElementById('hzModal');
+        const brightModal = document.getElementById('brightModal');
+        const hzSettingsBtn = document.getElementById('hzSettingsBtn');
+        const closeHzModal = document.getElementById('closeHzModal');
+        const brightSettingsBtn = document.getElementById('brightSettingsBtn');
+        const closeBrightModal = document.getElementById('closeBrightModal');
+        const brightnessSlider = document.getElementById('brightnessSlider');
+        const brightnessValue = document.getElementById('brightnessValue');
+
+        hzSettingsBtn.addEventListener('click', () => hzModal.classList.add('active'));
+        closeHzModal.addEventListener('click', () => hzModal.classList.remove('active'));
+        brightSettingsBtn.addEventListener('click', () => brightModal.classList.add('active'));
+        closeBrightModal.addEventListener('click', () => brightModal.classList.remove('active'));
+
+        const hzOptionBtns = document.querySelectorAll('.hz-option-btn');
+        hzOptionBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                hzOptionBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                hzModal.classList.remove('active');
+            });
+        });
+
+        brightnessSlider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            brightnessValue.textContent = `${val}%`;
+            document.body.style.filter = `brightness(${val / 100})`;
+        });
+
+        // --- MAHSUS MAIN QISMI UCHUN SWIPE EFFEKTI ---
+        const swipeWrapper = document.getElementById('swipeWrapper');
+        let startX = 0;
+        let currentX = 0;
+        let isDragging = false;
+
+        function handleStart(clientX) {
+            startX = clientX;
+            isDragging = true;
+            swipeWrapper.style.transition = 'none';
+        }
+
+        function handleMove(clientX) {
+            if (!isDragging) return;
+            currentX = clientX;
+            let diffX = currentX - startX;
+
+            // Faqat o'ngga surilganda harakatlanadi
+            if (diffX > 0) {
+                swipeWrapper.style.transform = `translateX(${diffX}px)`;
+                swipeWrapper.style.opacity = `${Math.max(1 - diffX / 300, 0.2)}`;
+            }
+        }
+
+        function handleEnd() {
+            if (!isDragging) return;
+            isDragging = false;
+            let diffX = currentX - startX;
+
+            swipeWrapper.style.transition = 'transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease';
+
+            // Agar 90 pikseldan ko'p surilsa, oldingi sahifaga o'tadi
+            if (diffX > 90) {
+                swipeWrapper.style.transform = 'translateX(100%)';
+                swipeWrapper.style.opacity = '0';
+                setTimeout(() => {
+                    window.location.href = "../newlist.html";
+                }, 300);
+            } else {
+                swipeWrapper.style.transform = 'translateX(0)';
+                swipeWrapper.style.opacity = '1';
+            }
+        }
+
+        // Touch (Mobil) hodisalar - Faqat swipeWrapper ichida ishlaydi
+        swipeWrapper.addEventListener('touchstart', (e) => {
+            if (hzModal.classList.contains('active') || brightModal.classList.contains('active')) return;
+            handleStart(e.touches[0].clientX);
+        }, { passive: true });
+
+        swipeWrapper.addEventListener('touchmove', (e) => {
+            handleMove(e.touches[0].clientX);
+        }, { passive: true });
+
+        swipeWrapper.addEventListener('touchend', handleEnd);
+
+        // Mouse (Kompyuter) hodisalar - Faqat swipeWrapper ichida va input/tugma bo'lmaganda ishlaydi
+        swipeWrapper.addEventListener('mousedown', (e) => {
+            if (hzModal.classList.contains('active') || brightModal.classList.contains('active')) return;
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
+            handleStart(e.clientX);
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            handleMove(e.clientX);
+        });
+
+        window.addEventListener('mouseup', handleEnd);
+    </script>
+</body>
+</html>

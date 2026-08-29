@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fan</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header_wrapper">
+                <div class="header-nav">
+                    <select class="header-logo">
+                        <option value="">Veb Sayt nomi</option>
+                        <option value="">Veb Sayt nomi 1.1</option>
+                        <option value="">Veb Sayt nomi 1.2</option>
+                    </select>
+                    
+                    <!-- Asosiy menyu va Burger ichiga o'tuvchi elementlar -->
+                    <nav>
+                        <ul class="header-list" id="headerMenu">
+                            <!-- Mobil qurilmalar uchun burger ichidagi boshqaruv bloki -->
+                            <li class="mobile-menu-controls">
+                                <input type="text" class="search-box mobile-search-box" placeholder="Qidirish...">
+                                <div class="mobile-row-controls">
+                                    <select class="lang-select mobile-lang-select">
+                                        <option value="uz">UZ</option>
+                                        <option value="en">EN</option>
+                                        <option value="ru">RU</option>
+                                    </select>
+                                    <button id="themeModeBtnMobile" class="theme-btn" title="Rejimni o'zgartirish">🌙</button>
+                                </div>
+                                <div class="mobile-row-controls">
+                                    <button id="hzSettingsBtnMobile" class="hz-btn" title="Tezlikni (Hz) sozlash">⚡ 120Hz</button>
+                                    <button id="brightSettingsBtnMobile" class="bright-btn" title="Yorug'likni sozlash">🔆 100%</button>
+                                </div>
+                            </li>
+
+                            <li data-lang="back"><a href="../newlist.html">Ortga</a></li>
+                            <li data-lang="org"><a href="./tash.html">Tashkilot</a></li>
+                            <li data-lang="guide"><a href="./yoriq.html">Yo'riqnoma</a></li>
+                            <li data-lang="knowledge"><a href="./bilim.html">Bilimingiz</a></li>
+                        </ul>
+                    </nav>
+
+                    <!-- Faqat Burger tugmasi -->
+                    <div class="mobile-actions">
+                        <div class="burger-menu" id="headerBurger">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+                    
+                <!-- Kompyuter versiyasidagi boshqaruv paneli -->
+                <div class="navTwo desktop-controls">
+                    <input type="text" class="search-box" id="searchBox" placeholder="Qidirish...">
+                    <select class="lang-select" id="langSelect">
+                        <option value="uz">UZ</option>
+                        <option value="en">EN</option>
+                        <option value="ru">RU</option>
+                    </select>
+                    <!-- Tezlikni (Hz) boshqarish tugmasi -->
+                    <button id="hzSettingsBtn" class="hz-btn" title="Tezlikni (Hz) sozlash">⚡ 120Hz</button>
+                    <!-- Yorug'likni boshqarish tugmasi -->
+                    <button id="brightSettingsBtn" class="bright-btn" title="Yorug'likni sozlash">🔆 100%</button>
+                    <!-- Rejim tugmasi -->
+                    <button id="themeModeBtn" class="theme-btn" title="Rejimni o'zgartirish">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hz va Yorug'likni tanlash uchun pop-up oynalar (Modals) -->
+    <div id="hzModal" class="custom-modal">
+        <div class="modal-content">
+            <h3>Ekran va Animatsiya Tezligi (Hz)</h3>
+            <p>Monitor yoki telefoningiz imkoniyatiga mos tezlikni tanlang:</p>
+            <div class="hz-options">
+                <button class="hz-option-btn active" data-hz="120">120 Hz</button>
+                <button class="hz-option-btn" data-hz="144">144 Hz</button>
+                <button class="hz-option-btn" data-hz="240">240 Hz</button>
+                <button class="hz-option-btn" data-hz="360">360 Hz</button>
+                <button class="hz-option-btn" data-hz="500">500 Hz</button>
+            </div>
+            <button id="closeHzModal" class="close-modal-btn">Yopish</button>
+        </div>
+    </div>
+
+    <div id="brightModal" class="custom-modal">
+        <div class="modal-content">
+            <h3>Sahifa Yorug'ligini Boshqarish</h3>
+            <p>Yorug'lik darajasini o'zingizga moslang:</p>
+            <div class="brightness-slider-container">
+                <input type="range" id="brightnessSlider" min="50" max="100" value="100" step="5">
+                <span id="brightnessValue">100%</span>
+            </div>
+            <button id="closeBrightModal" class="close-modal-btn">Saqlash va Yopish</button>
+        </div>
+    </div>
+
+    <main>
+        <section>
+            <div class="container">
+                <div class="hero_wrapper">
+                    <h2 data-lang="heroTitle">Aniq va Oddiy.</h2>
+                    <p data-lang="heroDesc">Veb Sayt nomi — sizning barcha maqsadlaringiz uchun mukammal yechim.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="two_wrapper">
+                    <h2 data-lang="secTitle">Ikkinchi Bo'lim</h2>
+                    <p data-lang="secDesc">Ushbu bo'lim qo'shimcha ma'lumotlar uchun mo'ljallangan.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="three_wrapper">
+                <div class="footer-nav">
+                    <select class="footer-logo">
+                        <option value="">Veb Sayt nomi</option>
+                        <option value="1.1">Veb Sayt nomi 1.1</option>
+                        <option value="1.2">Veb Sayt nomi 1.2</option>
+                    </select>
+                    
+                    <div class="burger-menu" id="footerBurger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    
+                    <nav>
+                        <ul class="footer-list" id="footerMenu">
+                            <li data-lang="back"><a href="../newlist.html">Ortga</a></li>
+                            <li data-lang="org"><a href="./tash.html">Tashkilot</a></li>
+                            <li data-lang="guide"><a href="./yoriq.html">Yo'riqnoma</a></li>
+                            <li data-lang="knowledge"><a href="./bilim.html">Bilimingiz</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                
+                <div class="footer-title">
+                    <p></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+</body>
+</html>

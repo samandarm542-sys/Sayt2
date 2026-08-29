@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaxsiy Kabinet - Glassmorphism</title>
+    <style>
+        /* Umumiy sozlamalar */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Header dizayni (Glassmorphism) */
+        header {
+            width: 100%;
+            padding: 15px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header_wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #00ffaa;
+            text-shadow: 0 0 10px rgba(0, 255, 170, 0.4);
+        }
+
+        .user-info-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 14px;
+        }
+
+        .header-avatar {
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            padding: 8px 20px;
+            background: rgba(255, 75, 75, 0.2);
+            border: 1px solid rgba(255, 75, 75, 0.4);
+            color: #ff6b6b;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 75, 75, 0.4);
+            box-shadow: 0 0 15px rgba(255, 75, 75, 0.5);
+        }
+
+        /* Asosiy kontent */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 40px;
+        }
+
+        .glass-card {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            padding: 50px;
+        }
+
+        .welcome-title {
+            font-size: 40px;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        /* Xatosiz va chiroyli rang (Gradient o'rniga oddiy ishonchli rang) */
+        .welcome-title span {
+            color: #00ffaa;
+            text-shadow: 0 0 10px rgba(0, 255, 170, 0.3);
+        }
+
+        .welcome-text {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        /* Dashboard grid elementlari */
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .dash-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+        }
+
+        .dash-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .dash-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .dash-item h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .dash-item p {
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        /* Orqa fondagi dekorativ doiralar */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .shape1 {
+            width: 300px;
+            height: 300px;
+            background: #764ba2;
+            top: 10%;
+            left: 5%;
+            filter: blur(80px);
+            opacity: 0.5;
+        }
+
+        .shape2 {
+            width: 200px;
+            height: 200px;
+            background: #667eea;
+            bottom: 10%;
+            right: 5%;
+            filter: blur(60px);
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dekorativ shakllar -->
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+
+    <header>
+        <div class="container">
+            <div class="header_wrapper">
+                <div class="logo">Veb Sayt nomi</div>
+
+                <div class="right-side" style="display: flex; gap: 15px; align-items: center;">
+                    <div class="user-info-header">
+                        <div class="header-avatar" id="avatarLetter">A</div>
+                        <span id="userNameDisplay">Foydalanuvchi</span>
+                    </div>
+                    
+                    <a href="../newlist.html" class="logout-btn" id="logoutBtn">Chiqish</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="glass-card">
+                <h1 class="welcome-title">Xush kelibsiz, <span id="userNameDisplayMain">Foydalanuvchi</span>!</h1>
+                <p class="welcome-text">Bu sizning shaxsiy himoyalangan kabinetingiz. Quyidagi bo'limlardan foydalanishingiz mumkin.</p>
+                
+                <div class="dash-grid">
+                    <a href="#" class="dash-item">
+                        <span class="dash-icon">📊</span>
+                        <h3>Statistika</h3>
+                        <p>Barcha ma'lumotlar va hisobotlarni ko'rish.</p>
+                    </a>
+                    <a href="#" class="dash-item">
+                        <span class="dash-icon">👤</span>
+                        <h3>Profil sozlamalari</h3>
+                        <p>Shaxsiy ma'lumotlarni tahrirlash.</p>
+                    </a>
+                    <a href="#" class="dash-item">
+                        <span class="dash-icon">🛡️</span>
+                        <h3>Xavfsizlik</h3>
+                        <p>Parolni o'zgartirish va kirish tarixi.</p>
+                    </a>
+                    <a href="#" class="dash-item">
+                        <span class="dash-icon">📩</span>
+                        <h3>Xabarlar</h3>
+                        <p>Yangi xabarlar va bildirishnomalar.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+</body>
+</html>
